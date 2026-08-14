@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#160d18" />
+    <meta name="description" content="两个人的微醺互动卡牌游戏，也支持无酒精模式。" />
+    <title>碰杯心动 · 情侣互动游戏</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient--one" aria-hidden="true"></div>
+    <div class="ambient ambient--two" aria-hidden="true"></div>
+
+    <main class="app-shell" id="app">
+      <section class="screen screen--home is-active" id="home-screen" aria-labelledby="home-title">
+        <header class="brand" aria-label="碰杯心动">
+          <span class="brand__mark" aria-hidden="true">♥</span>
+          <span>碰杯心动</span>
+        </header>
+
+        <div class="hero">
+          <p class="eyebrow">JUST THE TWO OF US</p>
+          <h1 id="home-title" tabindex="-1">今晚，<br />更靠近一点。</h1>
+          <p class="hero__copy">一套为两个人准备的互动卡牌。聊真心话、接受小挑战，或者笑着跳过。</p>
+        </div>
+
+        <div class="home-actions">
+          <button class="button button--primary button--large" id="start-button" type="button">
+            开始今晚
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="button button--ghost is-hidden" id="continue-button" type="button">继续上次游戏</button>
+          <button class="text-button" id="rules-button" type="button">先看看怎么玩</button>
+        </div>
+
+        <p class="safety-note"><span aria-hidden="true">✦</span> 喝酒不是必选项，任何时候都可以说“不”。</p>
+      </section>
+
+      <section class="screen" id="setup-screen" aria-labelledby="setup-title-1">
+        <header class="topbar">
+          <button class="icon-button" id="setup-back" type="button" aria-label="返回首页">←</button>
+          <div class="step-dots" aria-label="设置进度：第 1 步，共 3 步">
+            <span class="is-current" aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </div>
+          <span class="topbar__spacer" aria-hidden="true"></span>
+        </header>
+
+        <form id="setup-form" novalidate>
+          <div class="setup-step is-active" data-step="0">
+            <p class="eyebrow">01 · PLAYER</p>
+            <h2 id="setup-title-1" tabindex="-1">今晚怎么称呼？</h2>
+            <p class="section-copy">写下你们的名字，让每张牌都只属于今晚。</p>
+
+            <div class="field-group">
+              <label for="player-one">玩家一</label>
+              <input id="player-one" name="playerOne" maxlength="12" autocomplete="off" placeholder="例如：小夏" required />
+              <p class="field-error" id="player-one-error" role="alert"></p>
+            </div>
+            <div class="field-group">
+              <label for="player-two">玩家二</label>
+              <input id="player-two" name="playerTwo" maxlength="12" autocomplete="off" placeholder="例如：阿川" required />
+              <p class="field-error" id="player-two-error" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="setup-step" data-step="1">
+            <p class="eyebrow">02 · MOOD</p>
+            <h2 id="setup-title-2" tabindex="-1">今晚想怎么玩？</h2>
+            <p class="section-copy">选择一个氛围。混合模式会从三种题库随机抽牌。</p>
+
+            <fieldset class="choice-grid">
+              <legend class="sr-only">游戏氛围</legend>
+              <label class="choice-card">
+                <input type="radio" name="mood" value="light" />
+                <span class="choice-card__icon" aria-hidden="true">☀</span>
+                <strong>轻松</strong><small>搞笑 · 日常 · 默契</small>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="mood" value="romantic" />
+                <span class="choice-card__icon" aria-hidden="true">♥</span>
+                <strong>心动</strong><small>回忆 · 夸奖 · 靠近</small>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="mood" value="spicy" />
+                <span class="choice-card__icon" aria-hidden="true">✦</span>
+                <strong>刺激</strong><small>大胆 · 坦白 · 挑战</small>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="mood" value="mixed" checked />
+                <span class="choice-card__icon" aria-hidden="true">∞</span>
+                <strong>混合</strong><small>什么都可能发生</small>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="setup-step" data-step="2">
+            <p class="eyebrow">03 · RULES</p>
+            <h2 id="setup-title-3" tabindex="-1">定下今晚的规则</h2>
+            <p class="section-copy">没有输赢，也不需要逞强。选择最舒服的方式。</p>
+
+            <fieldset class="segmented-field">
+              <legend>饮品模式</legend>
+              <div class="segmented">
+                <label><input type="radio" name="drinkMode" value="drink" /><span>微醺</span></label>
+                <label><input type="radio" name="drinkMode" value="water" /><span>喝水</span></label>
+                <label><input type="radio" name="drinkMode" value="none" checked /><span>纯互动</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="segmented-field">
+              <legend>游戏回合</legend>
+              <div class="segmented">
+                <label><input type="radio" name="rounds" value="10" checked /><span>10 回合</span></label>
+                <label><input type="radio" name="rounds" value="20" /><span>20 回合</span></label>
+                <label><input type="radio" name="rounds" value="0" /><span>无限</span></label>
+              </div>
+            </fieldset>
+
+            <label class="consent-check">
+              <input type="checkbox" id="consent" required />
+              <span>我们都已达到当地法定饮酒年龄，并同意随时可以跳过任何题目。</span>
+            </label>
+            <p class="field-error" id="consent-error" role="alert"></p>
+          </div>
+
+          <footer class="setup-actions">
+            <button class="button button--ghost is-hidden" id="previous-step" type="button">上一步</button>
+            <button class="button button--primary" id="next-step" type="button">下一步 <span aria-hidden="true">→</span></button>
+          </footer>
+        </form>
+      </section>
+
+      <section class="screen screen--game" id="game-screen" aria-labelledby="turn-title">
+        <header class="game-header">
+          <button class="icon-button" id="pause-button" type="button" aria-label="暂停游戏">Ⅱ</button>
+          <div class="round-status">
+            <span id="round-label">第 1 / 10 回合</span>
+            <div class="progress-track" role="progressbar" aria-label="游戏进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" aria-valuetext="第 1 回合，共 10 回合"><span id="progress-bar"></span></div>
+            <span class="effect-status is-hidden" id="active-effect-status" role="status" aria-live="polite"></span>
+          </div>
+          <span class="mode-badge" id="mode-badge">混合</span>
+        </header>
+
+        <div class="turn-copy">
+          <p class="eyebrow">NOW PLAYING</p>
+          <h2 id="turn-title" tabindex="-1">轮到 <span id="current-player">玩家一</span></h2>
+        </div>
+
+        <div class="card-scene">
+          <article class="game-card" id="game-card" role="button" tabindex="0" aria-label="翻开卡牌" aria-keyshortcuts="Enter Space">
+            <div class="game-card__face game-card__back" aria-hidden="false">
+              <span class="card-heart" aria-hidden="true">♥</span>
+              <p>碰杯心动</p>
+              <small>点击抽取今晚的秘密</small>
+            </div>
+            <div class="game-card__face game-card__front" aria-hidden="true">
+              <span class="card-type" id="card-type">真心话</span>
+              <p class="card-text" id="card-text"></p>
+              <span class="card-target" id="card-target"></span>
+            </div>
+          </article>
+          <p class="sr-only" id="card-announcer" aria-live="polite" aria-atomic="true"></p>
+        </div>
+
+        <div class="game-actions" id="game-actions">
+          <button class="button button--primary button--large" id="draw-button" type="button">抽一张牌</button>
+          <div class="result-actions is-hidden" id="result-actions">
+            <button class="button button--ghost" data-result="skip" type="button">跳过</button>
+            <button class="button button--soft" data-result="penalty" type="button">接受惩罚</button>
+            <button class="button button--primary" data-result="complete" type="button">完成了</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen--summary" id="summary-screen" aria-labelledby="summary-title">
+        <div class="summary-mark" aria-hidden="true">♥</div>
+        <p class="eyebrow">TONIGHT'S MEMORY</p>
+        <h2 id="summary-title" tabindex="-1">今晚，很高兴<br />又认识你一点。</h2>
+        <p class="section-copy" id="summary-copy"></p>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="summary-actions">
+          <button class="button button--primary button--large" id="replay-button" type="button">再来一局</button>
+          <button class="text-button" id="home-button" type="button">回到首页</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="dialog" id="rules-dialog" aria-labelledby="rules-title">
+      <button class="dialog__close icon-button" data-close-dialog type="button" aria-label="关闭玩法说明">×</button>
+      <p class="eyebrow">HOW TO PLAY</p>
+      <h2 id="rules-title">怎么玩？</h2>
+      <ol class="rules-list">
+        <li><span>1</span><p><strong>轮流抽牌</strong><small>题目会指定一个人或两个人一起完成。</small></p></li>
+        <li><span>2</span><p><strong>坦诚一点</strong><small>完成问题或挑战，也可以选择接受小惩罚。</small></p></li>
+        <li><span>3</span><p><strong>舒服最重要</strong><small>任何人都能随时跳过，不需要说明理由。</small></p></li>
+      </ol>
+      <button class="button button--primary button--large" data-close-dialog type="button">知道了</button>
+    </dialog>
+
+    <dialog class="dialog" id="pause-dialog" aria-labelledby="pause-title">
+      <p class="eyebrow">PAUSED</p>
+      <h2 id="pause-title">先歇一会儿</h2>
+      <p class="section-copy">游戏已经自动保存，回来可以接着玩。</p>
+      <div class="dialog-actions">
+        <button class="button button--primary" id="resume-button" type="button">继续游戏</button>
+        <button class="button button--ghost" id="finish-button" type="button">结束并查看总结</button>
+        <button class="text-button text-button--danger" id="quit-button" type="button">放弃本局</button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
