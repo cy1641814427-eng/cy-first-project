@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的第一个 Codex 项目</title>
+    <link rel="stylesheet" href="style.css?v=2" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>我的第一个 Codex 项目</h1>
+
+      <p class="intro">输入一段文字，点击按钮即可在下方显示。</p>
+
+      <form id="message-form" novalidate>
+        <div class="input-group">
+          <label for="message">输入一些文字</label>
+          <input
+            id="message"
+            name="message"
+            type="text"
+            placeholder="例如：你好，Codex！"
+            aria-describedby="message-hint message-error"
+            required
+          />
+          <p id="message-hint" class="hint">也可以按 Enter 键显示。</p>
+          <p id="message-error" class="error" role="alert" hidden>
+            请输入文字后再试。
+          </p>
+        </div>
+
+        <button id="show-button" type="submit">显示文字</button>
+      </form>
+
+      <section class="result" aria-labelledby="result-title" hidden>
+        <h2 id="result-title">显示结果</h2>
+        <p id="output" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="script.js?v=2"></script>
+  </body>
+</html>
